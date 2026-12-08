@@ -1,5 +1,5 @@
 #!/bin/bash
 set -euo pipefail
 
-source /scripts/lib/postgres.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib/postgres.sh"
 backup_postgres

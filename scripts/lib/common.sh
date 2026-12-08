@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-source /scripts/lib/rclone_config.sh
+source "$(dirname "${BASH_SOURCE[0]}")/rclone_config.sh"
 
 BACKUP_DIR="${BACKUP_DIR:-/backups}"
 BACKUP_KEEP_DAYS="${BACKUP_KEEP_DAYS:-7}"
@@ -27,7 +27,11 @@ require_var() {
 }
 
 ensure_backup_dir() {
-  mkdir -p "$BACKUP_DIR" "$RUN_DIR"
+  mkdir -p "$BACKUP_DIR"
+  if ! mkdir "$RUN_DIR"; then
+    log "ERROR: cannot create backup run directory: ${RUN_DIR} (each run needs a unique timestamp)"
+    return 1
+  fi
 }
 
 apply_local_retention() {
